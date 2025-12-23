@@ -1,8 +1,17 @@
 {
-	"browserName": "chrome",
-	"goog:chromeOptions": {"args": ["disable-infobars", "--ignore-certificate-errors", "start-maximized"], 
-						   "extensions": [],
-						   "prefs": {"printing.enabled": false}
-	}, 
-	"platform": "ANY"
-} 
+  "browserName": "chrome",
+  "platform": "ANY",
+  "goog:chromeOptions": {
+    "args": [
+      "--disable-features=PasswordLeakDetection",
+      "--disable-save-password-bubble",
+      "--disable-notifications",
+      "--incognito"
+    ],
+    "prefs": {
+      "credentials_enable_service": false,
+      "profile.password_manager_enabled": false
+    }
+  },
+  "acceptInsecureCerts": true
+}

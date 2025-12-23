@@ -20,19 +20,25 @@ public class loginSteps extends PageSteps {
     public void credencialesConParametros(String usuario, String password) {
         LoginServices.completarUsernameYPasswordParametros(usuario, password);
     }
-   @When("^el usuario ingresa username y password$")
-    public static void completarUsernameYPassword() {
-       LoginServices.completarUsuarioContrasena();
+
+    @When("^el usuario ingresa username con (.*) y password correcta")
+    public void usuarioConParametros(String usuario) {
+        LoginServices.completarUsernameParametros(usuario);
     }
 
-    @When("^el usuario hace click en el boton Login$")
+    @When("el usuario ingresa username y password")
+    public static void completarUsernameYPassword() {
+        LoginServices.completarUsuarioContrasena();
+    }
+
+    @When("hace click en el boton Login")
     public void click() {
         LoginServices.clickBotonLogin();
     }
 
-    @Then("el usuario ve el mensaje de {string}")
+    @Then("verifico el mensaje de error {string}")
     public void mensajeError(String mensaje) {
-        LoginServices.verificarMensaje(mensaje);
+        LoginServices.verificarMensajeError(mensaje);
     }
 
 
